@@ -14,18 +14,20 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
 <link rel="icon" href="./icons/icon-192.png">
-  <script type="module" crossorigin src="./assets/index-OPI_U4Oj.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-aqjDrb92.css">
+  <script type="module" crossorigin src="./assets/index-DGwlAers.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-iDLpWNrR.css">
 </head>
 <body>
 <canvas id="vue" aria-label="La course"></canvas>
 <div id="hud" hidden>
   <div id="infos"><b id="tour">Tour 1/3</b><span id="chrono">0:00,0</span></div>
+  <div id="place" hidden></div>
   <canvas id="mini" width="240" height="240" aria-hidden="true"></canvas>
   <button id="pause" aria-label="Pause">II</button>
   <div id="vitesse"><b>0</b> km/h</div>
   <div id="volant" aria-hidden="true"><i></i></div>
   <div id="message" role="status"></div>
+  <div id="astuce"></div>
   <div class="mains gauche">
     <button data-k="frein" class="t frein">Frein</button>
     <button data-k="gaz" class="t gaz">Accélère</button>
@@ -39,29 +41,61 @@
 <section id="accueil" class="ecran">
   <h1>SILVA KART</h1>
   <p class="lieu">Départ rue Claude le Lorrain, 3 tours</p>
+  <fieldset><legend>Adversaires</legend>
+    <label><input type="radio" name="niveau" value="facile"> Facile</label>
+    <label><input type="radio" name="niveau" value="moyen"> Moyen</label>
+    <label><input type="radio" name="niveau" value="difficile"> Difficile</label>
+    <label><input type="radio" name="niveau" value="seul"> Sans</label>
+  </fieldset>
   <button id="jouer" class="grand">Jouer</button>
   <p id="record"></p>
+  <p id="aidevolant" hidden>L’iPhone a refusé le volant. Ferme Safari complètement, rouvre le jeu, touche Jouer puis Autoriser.</p>
+  <p class="liens"><button id="versaide" class="lien">Comment jouer</button><button id="versoptions" class="lien">Réglages</button></p>
+  <p class="credit">Carte : <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>, ODbL<br>Maisons : IGN, BD TOPO et BD ORTHO</p>
+</section>
+<section id="options" class="ecran" hidden>
+  <h2>Réglages</h2>
   <fieldset><legend>Tourner avec</legend>
     <label><input type="radio" name="dir" value="volant"> Téléphone</label>
     <label><input type="radio" name="dir" value="fleches"> Flèches</label>
   </fieldset>
-  <p id="aidevolant" hidden>L’iPhone a refusé le volant. Ferme Safari complètement, rouvre le jeu, touche Jouer puis Autoriser.</p>
   <fieldset id="vif"><legend>Volant</legend>
     <label><input type="radio" name="vif" value="34"> Doux</label>
     <label><input type="radio" name="vif" value="25"> Normal</label>
     <label><input type="radio" name="vif" value="17"> Vif</label>
   </fieldset>
-  <p class="liens"><button id="son" class="lien">Son : oui</button><button id="efface" class="lien">Effacer mon record</button></p>
-  <p class="credit">Carte : <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>, ODbL<br>Maisons : IGN, BD TOPO et BD ORTHO</p>
+  <p class="liens"><button id="son" class="lien">Son : oui</button><button id="musique" class="lien">Musique : oui</button><button id="efface" class="lien">Effacer mon record</button></p>
+  <button class="second retour">Retour</button>
+</section>
+<section id="aide" class="ecran plein" hidden>
+  <h2>Comment jouer</h2>
+  <p class="regle"><b class="jaune">Jaune</b> cadeau, fonce ! <b class="rouge">Rouge</b> piège, évite !</p>
+  <ul id="aide1">
+    <li><i data-icone="bombe"></i><span><b>Bombe</b> Touche les karts devant toi.</span></li>
+    <li><i data-icone="saucisson"></i><span><b>Saucisson</b> Poursuit le kart de devant.</span></li>
+    <li><i data-icone="sardine"></i><span><b>Sardine</b> Fait glisser ceux de derrière.</span></li>
+    <li><i data-icone="espresso"></i><span><b>Espresso</b> Tu accélères très fort.</span></li>
+    <li><i data-icone="bulle"></i><span><b>Bulle</b> Te protège d’un coup.</span></li>
+    <li><i data-icone="poubelle"></i><span><b>Poubelle</b> Elle te freine. Évite-la.</span></li>
+  </ul>
+  <ul id="aide2" hidden>
+    <li><i class="ic fle">»</i><span><b>Flèches bleues</b> Roule dessus : tu accélères.</span></li>
+    <li><i class="ic der">D</i><span><b>Dérape</b> Tiens en tournant, puis lâche.</span></li>
+    <li><i class="ic asp">≋</i><span><b>Aspiration</b> Colle un kart, puis double-le.</span></li>
+    <li><i class="ic can">1</i><span><b>Départ canon</b> Accélère juste avant « Partez ».</span></li>
+  </ul>
+  <p class="bas"><button class="grand" id="suite">Suite</button><button class="second retour">Retour</button></p>
 </section>
 <section id="menu" class="ecran" hidden>
   <h2>Pause</h2>
   <button id="reprendre" class="grand">Reprendre</button>
   <button id="recommencer" class="second">Recommencer</button>
+  <button id="pauseaide" class="lien">Comment jouer</button>
   <button id="quitter" class="second">Quitter la course</button>
 </section>
 <section id="fin" class="ecran" hidden>
   <h2 id="fintitre"></h2>
+  <ol id="classement" hidden></ol>
   <p id="fintemps"></p><p id="findetail"></p><p id="finenvie"></p>
   <button id="encore" class="grand">Refaire une course</button>
   <button id="sortir" class="second">Accueil</button>

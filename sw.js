@@ -1,4 +1,4 @@
-const CACHE='silva-kart-6881eecd',F=["./","./assets/index-OPI_U4Oj.js","./assets/index-aqjDrb92.css","./manifest.webmanifest","./assets/joao_dos.webp","./icons/apple-touch-icon.png","./icons/icon-192.png","./icons/icon-512.png","./icons/icon-maskable-512.png"]
+const CACHE='silva-kart-d218f727',F=["./","./assets/index-DGwlAers.js","./assets/index-iDLpWNrR.css","./manifest.webmanifest","./assets/dos_chino.webp","./assets/dos_dwight.webp","./assets/dos_pam.webp","./assets/dos_reacher.webp","./assets/dos_wick.webp","./assets/gens.webp","./assets/joao_dos.webp","./icons/apple-touch-icon.png","./icons/icon-192.png","./icons/icon-512.png","./icons/icon-maskable-512.png"]
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(F.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())))
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(l=>Promise.all(l.filter(k=>k.startsWith('silva-kart-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())))
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return
