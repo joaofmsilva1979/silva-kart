@@ -1,4 +1,4 @@
-const CACHE='silva-kart-80a0d218',F=["./","./assets/index-BRyp1mLx.js","./assets/index-aqjDrb92.css","./manifest.webmanifest","./assets/joao_dos.webp","./icons/apple-touch-icon.png","./icons/icon-192.png","./icons/icon-512.png","./icons/icon-maskable-512.png"]
+const CACHE='silva-kart-ad8e3e66',F=["./","./assets/index-Bxm61mse.js","./assets/index-aqjDrb92.css","./manifest.webmanifest","./assets/joao_dos.webp","./icons/apple-touch-icon.png","./icons/icon-192.png","./icons/icon-512.png","./icons/icon-maskable-512.png"]
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(F.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())))
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(l=>Promise.all(l.filter(k=>k.startsWith('silva-kart-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())))
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return
