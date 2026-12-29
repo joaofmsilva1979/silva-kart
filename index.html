@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>SILVA KART</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<meta name="description" content="Une course de karts dans les vraies rues de Bure.">
+<meta name="description" content="Une course de karts dans les vraies rues de la commune de Tressange.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#2A1D28">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -14,7 +14,7 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
 <link rel="icon" href="./icons/icon-192.png">
-  <script type="module" crossorigin src="./assets/index-Ch0AI1-_.js"></script>
+  <script type="module" crossorigin src="./assets/index-OPI_U4Oj.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-aqjDrb92.css">
 </head>
 <body>
@@ -38,20 +38,21 @@
 </div>
 <section id="accueil" class="ecran">
   <h1>SILVA KART</h1>
-  <p class="lieu">Bure, 3 tours</p>
+  <p class="lieu">Départ rue Claude le Lorrain, 3 tours</p>
   <button id="jouer" class="grand">Jouer</button>
   <p id="record"></p>
   <fieldset><legend>Tourner avec</legend>
     <label><input type="radio" name="dir" value="volant"> Téléphone</label>
     <label><input type="radio" name="dir" value="fleches"> Flèches</label>
   </fieldset>
+  <p id="aidevolant" hidden>L’iPhone a refusé le volant. Ferme Safari complètement, rouvre le jeu, touche Jouer puis Autoriser.</p>
   <fieldset id="vif"><legend>Volant</legend>
     <label><input type="radio" name="vif" value="34"> Doux</label>
     <label><input type="radio" name="vif" value="25"> Normal</label>
     <label><input type="radio" name="vif" value="17"> Vif</label>
   </fieldset>
   <p class="liens"><button id="son" class="lien">Son : oui</button><button id="efface" class="lien">Effacer mon record</button></p>
-  <p class="credit">Carte : <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>, ODbL</p>
+  <p class="credit">Carte : <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>, ODbL<br>Maisons : IGN, BD TOPO et BD ORTHO</p>
 </section>
 <section id="menu" class="ecran" hidden>
   <h2>Pause</h2>
@@ -64,7 +65,7 @@
   <p id="fintemps"></p><p id="findetail"></p><p id="finenvie"></p>
   <button id="encore" class="grand">Refaire une course</button>
   <button id="sortir" class="second">Accueil</button>
-  <p class="credit"><span id="fluide"></span> Carte : © OpenStreetMap contributors</p>
+  <p class="credit"><span id="fluide"></span> Carte : © OpenStreetMap contributors, IGN</p>
 </section>
 <section id="debout" hidden>
   <div class="tel" aria-hidden="true"></div>
