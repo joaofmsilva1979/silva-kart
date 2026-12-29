@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>SILVA KART</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="description" content="Une course de karts dans les vraies rues de Bure.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2A1D28">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Silva Kart">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="icon" href="./icons/icon-192.png">
+  <script type="module" crossorigin src="./assets/index-BRyp1mLx.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-aqjDrb92.css">
+</head>
+<body>
+<canvas id="vue" aria-label="La course"></canvas>
+<div id="hud" hidden>
+  <div id="infos"><b id="tour">Tour 1/3</b><span id="chrono">0:00,0</span></div>
+  <canvas id="mini" width="240" height="240" aria-hidden="true"></canvas>
+  <button id="pause" aria-label="Pause">II</button>
+  <div id="vitesse"><b>0</b> km/h</div>
+  <div id="volant" aria-hidden="true"><i></i></div>
+  <div id="message" role="status"></div>
+  <div class="mains gauche">
+    <button data-k="frein" class="t frein">Frein</button>
+    <button data-k="gaz" class="t gaz">Accélère</button>
+    <div id="fleches" class="t"><span>◀</span><span>▶</span></div>
+  </div>
+  <div class="mains droite">
+    <button data-k="objet" class="t objet" aria-label="Objet"><span id="objet"></span></button>
+    <button data-k="derape" class="t derape">Dérape</button>
+  </div>
+</div>
+<section id="accueil" class="ecran">
+  <h1>SILVA KART</h1>
+  <p class="lieu">Bure, 3 tours</p>
+  <button id="jouer" class="grand">Jouer</button>
+  <p id="record"></p>
+  <fieldset><legend>Tourner avec</legend>
+    <label><input type="radio" name="dir" value="volant"> Téléphone</label>
+    <label><input type="radio" name="dir" value="fleches"> Flèches</label>
+  </fieldset>
+  <fieldset id="vif"><legend>Volant</legend>
+    <label><input type="radio" name="vif" value="34"> Doux</label>
+    <label><input type="radio" name="vif" value="25"> Normal</label>
+    <label><input type="radio" name="vif" value="17"> Vif</label>
+  </fieldset>
+  <p class="liens"><button id="son" class="lien">Son : oui</button><button id="efface" class="lien">Effacer mon record</button></p>
+  <p class="credit">Carte : <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>, ODbL</p>
+</section>
+<section id="menu" class="ecran" hidden>
+  <h2>Pause</h2>
+  <button id="reprendre" class="grand">Reprendre</button>
+  <button id="recommencer" class="second">Recommencer</button>
+  <button id="quitter" class="second">Quitter la course</button>
+</section>
+<section id="fin" class="ecran" hidden>
+  <h2 id="fintitre"></h2>
+  <p id="fintemps"></p><p id="findetail"></p><p id="finenvie"></p>
+  <button id="encore" class="grand">Refaire une course</button>
+  <button id="sortir" class="second">Accueil</button>
+  <p class="credit"><span id="fluide"></span> Carte : © OpenStreetMap contributors</p>
+</section>
+<section id="debout" hidden>
+  <div class="tel" aria-hidden="true"></div>
+  <h2>Tourne ton téléphone</h2>
+  <p>SILVA KART se joue couché, comme un volant. Si l’écran ne tourne pas, déverrouille la rotation dans les réglages rapides.</p>
+</section>
+</body>
+</html>
